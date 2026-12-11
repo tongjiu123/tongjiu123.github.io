@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="zh" data-astro-cid-sckkx6r4> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+    try { document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark'); } catch {}
+  </script><title>Mininet 安装与网络拓扑笔记 · Zongyou Yang</title><meta name="description" content="记录 Mininet、OpenFlow、POX 和 Ryu 的安装问题，以及控制器、拓扑和连通性的常用检查命令。"><meta property="og:title" content="Mininet 安装与网络拓扑笔记 · Zongyou Yang"><meta property="og:description" content="记录 Mininet、OpenFlow、POX 和 Ryu 的安装问题，以及控制器、拓扑和连通性的常用检查命令。"><meta property="og:image" content="https://yangzongyou.com/images/portrait.jpg"><link rel="canonical" href="https://yangzongyou.com/blog/mininet-notes/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Zongyou Yang · Blog" href="/rss.xml"><link rel="stylesheet" href="/_astro/_id_.D-jG1Ta6.css">
+<link rel="stylesheet" href="/_astro/_id_.DqaHA_Oo.css">
+<style>.post-metadata[data-astro-cid-qtyrxm4s]{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .75rem;font:.735rem/1.55 var(--mono);color:var(--secondary)}.category[data-astro-cid-qtyrxm4s]{color:var(--accent)}a[data-astro-cid-qtyrxm4s].category{text-decoration:none}a[data-astro-cid-qtyrxm4s].category:hover{text-decoration:underline}time[data-astro-cid-qtyrxm4s],.duration[data-astro-cid-qtyrxm4s]{white-space:nowrap}abbr[data-astro-cid-qtyrxm4s]{border:1px solid var(--border);border-radius:4px;background:var(--subtle);padding:0 .3rem;text-decoration:none;color:var(--secondary);font-size:.65rem}
+</style></head> <body data-astro-cid-sckkx6r4> <a class="skip-link" href="#main-content" data-astro-cid-sckkx6r4>Skip to content</a> <header class="site-header" data-astro-cid-sckkx6r4> <div class="container header-inner" data-astro-cid-sckkx6r4> <a href="/" class="brand" aria-label="Zongyou Yang, home" data-astro-cid-sckkx6r4><img src="/favicon.svg" alt="" width="34" height="34" data-astro-cid-sckkx6r4>Zongyou Yang</a> <nav class="main-nav" id="main-nav" aria-label="Main navigation" data-astro-cid-sckkx6r4> <a href="/" data-astro-cid-sckkx6r4>Home</a><a href="/publications/" data-astro-cid-sckkx6r4>Publications</a><a href="/projects/" data-astro-cid-sckkx6r4>Projects</a><a href="/experience/" data-astro-cid-sckkx6r4>Experience</a><a href="/blog/" aria-current="page" data-astro-cid-sckkx6r4>Blog</a> </nav> <div class="nav-actions" data-astro-cid-sckkx6r4> <button type="button" class="nav-button theme-switch" aria-label="Dark theme" aria-pressed="false" title="Toggle light or dark theme" data-astro-cid-sckkx6r4> <span class="moon" data-astro-cid-sckkx6r4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7Z"></path></svg></span><span class="sun" data-astro-cid-sckkx6r4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0"></path></svg></span> </button> <button type="button" class="nav-button menu-toggle" aria-label="Menu" aria-controls="main-nav" aria-expanded="false" data-astro-cid-sckkx6r4><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button> </div> </div> </header> <main id="main-content" data-astro-cid-sckkx6r4> <div class="container reader" data-astro-cid-qohuf6np> <article data-astro-cid-qohuf6np> <header class="reader-header" data-astro-cid-qohuf6np> <a class="back" href="/blog/" lang="en" data-astro-cid-qohuf6np><span aria-hidden="true" data-astro-cid-qohuf6np>←</span> Technical blog</a> <div class="metadata" data-astro-cid-qohuf6np><div class="post-metadata" lang="en" data-astro-cid-qtyrxm4s> <time datetime="2022-09-13T00:00:00.000Z" data-astro-cid-qtyrxm4s>13 Sept 2022</time> <a class="category" href="/blog/?category=Engineering" data-astro-cid-qtyrxm4s>Engineering</a> <span class="duration" data-astro-cid-qtyrxm4s>2 min read</span> <abbr title="Chinese" data-astro-cid-qtyrxm4s>ZH</abbr> </div> </div> <h1 data-astro-cid-qohuf6np>Mininet 安装与网络拓扑笔记</h1> <p class="deck" data-astro-cid-qohuf6np>记录 Mininet、OpenFlow、POX 和 Ryu 的安装问题，以及控制器、拓扑和连通性的常用检查命令。</p> <div class="tags" lang="en" data-astro-cid-qohuf6np><a href="/blog/?tag=Mininet" data-astro-cid-qohuf6np>Mininet</a><a href="/blog/?tag=SDN" data-astro-cid-qohuf6np>SDN</a><a href="/blog/?tag=Networking" data-astro-cid-qohuf6np>Networking</a>  </div> </header> <details class="mobile-toc" data-astro-cid-qohuf6np> <summary lang="en" data-astro-cid-qohuf6np>On this page <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary> <nav aria-label="Table of contents" class="article-contents" data-astro-cid-ewkw6bzh> <ul data-astro-cid-ewkw6bzh><li data-astro-cid-ewkw6bzh><a href="#1-克隆-mininet-仓库时连接失败" data-target="1-克隆-mininet-仓库时连接失败" data-astro-cid-ewkw6bzh>1. 克隆 Mininet 仓库时连接失败</a></li><li data-astro-cid-ewkw6bzh><a href="#2-安装-openflow" data-target="2-安装-openflow" data-astro-cid-ewkw6bzh>2. 安装 OpenFlow</a></li><li data-astro-cid-ewkw6bzh><a href="#3-安装-pox" data-target="3-安装-pox" data-astro-cid-ewkw6bzh>3. 安装 POX</a></li><li data-astro-cid-ewkw6bzh><a href="#4-安装-ryu" data-target="4-安装-ryu" data-astro-cid-ewkw6bzh>4. 安装 Ryu</a></li><li data-astro-cid-ewkw6bzh><a href="#5-testbed-无法运行-runsh" data-target="5-testbed-无法运行-runsh" data-astro-cid-ewkw6bzh>5. Testbed 无法运行 run.sh</a></li><li class="subtopic" data-astro-cid-ewkw6bzh><a href="#bad-for-loop-variable" data-target="bad-for-loop-variable" data-astro-cid-ewkw6bzh>bad for loop variable</a></li><li class="subtopic" data-astro-cid-ewkw6bzh><a href="#sudo-找不到-python-命令" data-target="sudo-找不到-python-命令" data-astro-cid-ewkw6bzh>sudo 找不到 Python 命令</a></li><li data-astro-cid-ewkw6bzh><a href="#补充mininet-使用" data-target="补充mininet-使用" data-astro-cid-ewkw6bzh>补充：Mininet 使用</a></li><li class="subtopic" data-astro-cid-ewkw6bzh><a href="#启动-mininet" data-target="启动-mininet" data-astro-cid-ewkw6bzh>启动 Mininet</a></li><li class="subtopic" data-astro-cid-ewkw6bzh><a href="#网络构建选项" data-target="网络构建选项" data-astro-cid-ewkw6bzh>网络构建选项</a></li><li class="subtopic" data-astro-cid-ewkw6bzh><a href="#内部交互命令" data-target="内部交互命令" data-astro-cid-ewkw6bzh>内部交互命令</a></li><li class="subtopic" data-astro-cid-ewkw6bzh><a href="#拓扑示例" data-target="拓扑示例" data-astro-cid-ewkw6bzh>拓扑示例</a></li></ul> </nav>  </details> <div class="reader-grid" data-astro-cid-qohuf6np> <div class="article-prose" data-astro-cid-qohuf6np><h2 id="1-克隆-mininet-仓库时连接失败">1. 克隆 Mininet 仓库时连接失败</h2>
+<p>网络问题，挂上蓝灯代理依然不行</p>
+<p>解决方案：直接从github上下载</p>
+<p><a href="https://github.com/mininet/mininet">Mininet 源码仓库</a></p>
+<p>修改mininet-master文件名为mininet</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> mininet</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">util/install.sh</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -a</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> mn</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --test</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> pingall</span></span></code></pre>
+<p>此后可能出现问题openflow连接失败，见下一条</p>
+<h2 id="2-安装-openflow">2. 安装 OpenFlow</h2>
+<p>多尝试几次在mininet文件下</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">util/install.sh</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -0</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  #安装openflow1.0</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># 或者</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">util/install.sh</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -3</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  #安装openflow1.3</span></span></code></pre>
+<p>此后会出现问题pox连接不上</p>
+<h2 id="3-安装-pox">3. 安装 POX</h2>
+<p>需要使用sudo权限</p>
+<p>尝试只安装pox</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> util/install.sh</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -p</span></span></code></pre>
+<p>后缀为p代表只安装pox</p>
+<p>执行install.sh脚本</p>
+<p>后缀分别有</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>-a 默认全部安装</span></span>
+<span class="line"><span>-b 安装benchmark：oflops</span></span>
+<span class="line"><span>-c安装核心之后清空已有配置</span></span>
+<span class="line"><span>-d 删除某些敏感文件</span></span>
+<span class="line"><span>-e 安装Mininet开发依赖</span></span>
+<span class="line"><span>-f 安装OpenFolw协议支持</span></span>
+<span class="line"><span>-h 打印帮助信息</span></span>
+<span class="line"><span>-i 安装indigo Virtual Switch</span></span>
+<span class="line"><span>-k 安装新的内核</span></span>
+<span class="line"><span>-m 从源目录安装open vSwitch内核模块</span></span>
+<span class="line"><span>-n 安装Mininet依赖和核心文件</span></span>
+<span class="line"><span>-p 安装pox控制器</span></span>
+<span class="line"><span>-r 删除已存在的open vSwitch包</span></span>
+<span class="line"><span>-s 依赖源码</span></span>
+<span class="line"><span>-t 完成其他的虚拟机创建任务</span></span>
+<span class="line"><span>-v 安装Open switch</span></span>
+<span class="line"><span>-V 指定Open vSwitch的版本</span></span>
+<span class="line"><span>-w 安装Wireashark解析器</span></span>
+<span class="line"><span>-x 安装NOX Classic控制器</span></span>
+<span class="line"><span>-y 安装Ryu控制器</span></span>
+<span class="line"><span>-0 安装openflow1.0</span></span>
+<span class="line"><span>-3 安装openflow1.3</span></span></code></pre>
+<h2 id="4-安装-ryu">4. 安装 Ryu</h2>
+<p>安装其他版本python</p>
+<p>本人安装python3.10.2</p>
+<p>并指定优先级（除anaconda3中的3.7外）</p>
+<p>步骤：</p>
+<ol>
+<li>
+<p>在Python官网下载想要安装Python版本的压缩包：<a href="https://www.python.org/">https://www.python.org/</a></p>
+</li>
+<li>
+<p>解压压缩包：</p>
+</li>
+</ol>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">tar</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -xzvf</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> Python-3.10.2.tgz</span></span></code></pre>
+<ol start="3">
+<li>指定安装路径</li>
+</ol>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> Python-3.10.2</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">./configure</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --prefix=/usr/bin/python3.10</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> make</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> make</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> install</span></span></code></pre>
+<p>设置默认Python版本
+update-alternatives系列命令对一个候选列表进行操作。</p>
+<p>在这个候选列表中，我们可以：（1）添加候选Python版本；（2） 删除列表中已有的Python版本。</p>
+<p>通过这个列表，我们可以：（1）手动为系统指定默认Python版本；（2）通过配置权重自动指定默认Python版本。</p>
+<p>以root权限操作：</p>
+<p>查看候选列表中已有的Python版本：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">update-alternatives</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --list</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> python</span></span></code></pre>
+<p>添加候选Python版本：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">update-alternatives</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --install</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /usr/bin/python</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> python</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /usr/bin/python2.7</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 1</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">update-alternatives</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --install</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /usr/bin/python</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> python</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /usr/bin/python3</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 2</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">update-alternatives</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --install</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /usr/bin/python</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> python</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /usr/bin/python3.10/bin/python3.10</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 3</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"> # 自己后来安装的Python</span></span></code></pre>
+<p>语法：<code>--install &#x3C;链接> &#x3C;名称> &#x3C;路径> &#x3C;优先级></code>，链接 需保持一致。优先级数字越大越高。</p>
+<p>删除列表中已有的Python版本：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">update-alternatives</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --remove</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> python</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /usr/bin/python2.7</span></span></code></pre>
+<p>查看目前列表中每个Python版本的配置情况：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">update-alternatives</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --config</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> python</span></span></code></pre>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span> 有 3 个候选项可用于替换 python (提供 /usr/bin/python)。</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>  选择       路径                                                         优先级                  状态</span></span>
+<span class="line"><span>---------------------------------------------------------------------------------</span></span>
+<span class="line"><span>* 0            /usr/bin/python3.10/bin/python3.10   3         自动模式</span></span>
+<span class="line"><span>  1            /usr/bin/python2.7                                        1         手动模式</span></span>
+<span class="line"><span>  2            /usr/bin/python3                                            2         手动模式</span></span>
+<span class="line"><span>  3            /usr/bin/python3.10/bin/python3.10    3         手动模式</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>要维持当前值[*]请按&#x3C;回车键>，或者键入选择的编号：</span></span></code></pre>
+<p>选择0，自动以优先级数字最大的为默认python版本，选择其他则手动指定版本。</p>
+<p>此后，使用</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pip3</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ryu</span></span></code></pre>
+<p>即可安装ryu</p>
+<p>推测原因：ubuntu16自带的python出现了包的抵触</p>
+<h2 id="5-testbed-无法运行-runsh">5. Testbed 无法运行 run.sh</h2>
+<h3 id="bad-for-loop-variable">bad for loop variable</h3>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> testbed</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ./run.sh</span></span></code></pre>
+<p>失败，显示bad for loop variable</p>
+<p>解决方法</p>
+<p>在脚本第一行加上 <code>#!/bin/bash</code>。</p>
+<h3 id="sudo-找不到-python-命令">sudo 找不到 Python 命令</h3>
+<p><a href="https://blog.csdn.net/weixin_41907774/article/details/120185557">https://blog.csdn.net/weixin_41907774/article/details/120185557</a></p>
+<p>缺少pbr</p>
+<h2 id="补充mininet-使用">补充：Mininet 使用</h2>
+<h3 id="启动-mininet">启动 Mininet</h3>
+<p>安装完成后，通过sudo mn命令启动mininet，更多相关主要命令参考如下：</p>
+<h3 id="网络构建选项">网络构建选项</h3>
+<ul>
+<li>
+<p><code>--topo</code> — 制定拓扑类型或文件</p>
+</li>
+<li>
+<p><code>--custom</code> — 自建拓扑</p>
+</li>
+<li>
+<p><code>--switch</code> — 设置交换机类型</p>
+</li>
+<li>
+<p><code>--controller</code> — 设置控制器类型</p>
+</li>
+<li>
+<p><code>--mac</code> — 自动设置主机mac</p>
+</li>
+</ul>
+<hr>
+<h3 id="内部交互命令">内部交互命令</h3>
+<ul>
+<li>
+<p><code>dump</code> — 输出节点信息</p>
+</li>
+<li>
+<p><code>net</code> — 查看网络拓扑信息</p>
+</li>
+<li>
+<p><code>nodes</code> — 查看全部节点信息</p>
+</li>
+<li>
+<p><code>dpctl</code> — 操作datapath</p>
+</li>
+<li>
+<p><code>iperf</code> — 制定节点之间的tcp</p>
+</li>
+<li>
+<p><code>h1 ping h2</code> — 测试主机的连通性</p>
+</li>
+</ul>
+<h3 id="拓扑示例">拓扑示例</h3>
+<ol>
+<li>
+<p>单一拓扑</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> mn</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --topo=single,3</span></span></code></pre>
+<p>其中3为主机数目的设定参数，可更换其他。</p>
+</li>
+<li>
+<p>线形拓扑</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> mn</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --topo=linear,4</span></span></code></pre>
+<p>对于线性拓扑，数字代表交换机数目和主机数目。</p>
+</li>
+<li>
+<p>树形拓扑</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> mn</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --topo=tree,depth=2,fanout=2</span></span></code></pre>
+<p>depth代表深度，fanout代表扇出，即深度代表交换机的深度，扇出代表每个交换机下挂载主机数目。</p>
+</li>
+<li>
+<p>自定义拓扑</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> mn</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --custom</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> file.py</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --topo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> mytopo</span></span></code></pre>
+<p>file.py代表自己编写的拓扑脚本文件</p>
+</li>
+</ol>
+<p>参考：<a href="https://www.jianshu.com/p/71e29d487ea9">https://www.jianshu.com/p/71e29d487ea9</a></p></div> <aside class="toc" data-astro-cid-qohuf6np> <p lang="en" data-astro-cid-qohuf6np>On this page</p> <nav aria-label="Table of contents" class="article-contents" data-astro-cid-ewkw6bzh> <ul data-astro-cid-ewkw6bzh><li data-astro-cid-ewkw6bzh><a href="#1-克隆-mininet-仓库时连接失败" data-target="1-克隆-mininet-仓库时连接失败" data-astro-cid-ewkw6bzh>1. 克隆 Mininet 仓库时连接失败</a></li><li data-astro-cid-ewkw6bzh><a href="#2-安装-openflow" data-target="2-安装-openflow" data-astro-cid-ewkw6bzh>2. 安装 OpenFlow</a></li><li data-astro-cid-ewkw6bzh><a href="#3-安装-pox" data-target="3-安装-pox" data-astro-cid-ewkw6bzh>3. 安装 POX</a></li><li data-astro-cid-ewkw6bzh><a href="#4-安装-ryu" data-target="4-安装-ryu" data-astro-cid-ewkw6bzh>4. 安装 Ryu</a></li><li data-astro-cid-ewkw6bzh><a href="#5-testbed-无法运行-runsh" data-target="5-testbed-无法运行-runsh" data-astro-cid-ewkw6bzh>5. Testbed 无法运行 run.sh</a></li><li class="subtopic" data-astro-cid-ewkw6bzh><a href="#bad-for-loop-variable" data-target="bad-for-loop-variable" data-astro-cid-ewkw6bzh>bad for loop variable</a></li><li class="subtopic" data-astro-cid-ewkw6bzh><a href="#sudo-找不到-python-命令" data-target="sudo-找不到-python-命令" data-astro-cid-ewkw6bzh>sudo 找不到 Python 命令</a></li><li data-astro-cid-ewkw6bzh><a href="#补充mininet-使用" data-target="补充mininet-使用" data-astro-cid-ewkw6bzh>补充：Mininet 使用</a></li><li class="subtopic" data-astro-cid-ewkw6bzh><a href="#启动-mininet" data-target="启动-mininet" data-astro-cid-ewkw6bzh>启动 Mininet</a></li><li class="subtopic" data-astro-cid-ewkw6bzh><a href="#网络构建选项" data-target="网络构建选项" data-astro-cid-ewkw6bzh>网络构建选项</a></li><li class="subtopic" data-astro-cid-ewkw6bzh><a href="#内部交互命令" data-target="内部交互命令" data-astro-cid-ewkw6bzh>内部交互命令</a></li><li class="subtopic" data-astro-cid-ewkw6bzh><a href="#拓扑示例" data-target="拓扑示例" data-astro-cid-ewkw6bzh>拓扑示例</a></li></ul> </nav>  </aside> </div> </article> <nav class="post-pagination" aria-label="Adjacent posts" lang="en" data-astro-cid-qohuf6np> <a rel="prev" href="/blog/vicod/" data-astro-cid-qohuf6np> <span data-astro-cid-qohuf6np><span aria-hidden="true" data-astro-cid-qohuf6np>←</span> Previous post</span> <strong lang="zh" data-astro-cid-qohuf6np>VICOD：激光雷达和摄像头的多级融合方法</strong> </a> <a rel="next" href="/blog/sftp-greenplum-notes/" data-astro-cid-qohuf6np> <span data-astro-cid-qohuf6np>Next post <span aria-hidden="true" data-astro-cid-qohuf6np>→</span></span> <strong lang="zh" data-astro-cid-qohuf6np>SFTP 连接与 Greenplum 批量导入排错笔记</strong> </a> </nav> <a class="back foot-link" href="/blog/" lang="en" data-astro-cid-qohuf6np><span aria-hidden="true" data-astro-cid-qohuf6np>←</span> All posts</a> <dialog id="figure-viewer" lang="en" aria-label="Enlarged figure" data-astro-cid-qohuf6np> <div class="viewer-bar" data-astro-cid-qohuf6np><button type="button" autofocus data-astro-cid-qohuf6np>Close <span aria-hidden="true" data-astro-cid-qohuf6np>×</span></button></div> <figure data-astro-cid-qohuf6np><figcaption data-astro-cid-qohuf6np></figcaption></figure> </dialog> </div> </main> <footer class="site-footer" data-astro-cid-sckkx6r4> <div class="container footer-inner" data-astro-cid-sckkx6r4> <span data-astro-cid-sckkx6r4>© 2026 Zongyou Yang <span class="footer-separator" data-astro-cid-sckkx6r4>/</span> <span lang="zh" data-astro-cid-sckkx6r4>杨宗祐</span></span> <nav aria-label="Contact and profiles" data-astro-cid-sckkx6r4> <a href="mailto:zy2926@ic.ac.uk" data-astro-cid-sckkx6r4>Email</a> <a href="https://scholar.google.com/citations?user=SpY_LM8AAAAJ" data-astro-cid-sckkx6r4>Google Scholar</a> <a href="https://github.com/tongjiu123" data-astro-cid-sckkx6r4>GitHub</a> <a href="https://huggingface.co/XiaoYouou" data-astro-cid-sckkx6r4>Hugging Face</a> <a href="https://www.linkedin.com/in/zongyou-y-582660236/" data-astro-cid-sckkx6r4>LinkedIn</a> <a href="https://www.zhihu.com/people/yzyroy" data-astro-cid-sckkx6r4>Zhihu</a> <a href="/rss.xml" data-astro-cid-sckkx6r4>RSS</a> </nav> </div> </footer> <script type="module">const c=document.documentElement,a=document.querySelector(".theme-switch");a.setAttribute("aria-pressed",String(c.classList.contains("dark")));a.addEventListener("click",()=>{const t=c.classList.toggle("dark");a.setAttribute("aria-pressed",String(t));try{localStorage.setItem("theme",t?"dark":"light")}catch{}});const e=document.querySelector(".menu-toggle"),s=document.querySelector("#main-nav");function n(t){e.setAttribute("aria-expanded",String(t)),s.classList.toggle("open",t)}e.addEventListener("click",()=>n(e.getAttribute("aria-expanded")!=="true"));document.addEventListener("keydown",t=>{t.key==="Escape"&&s.classList.contains("open")&&(n(!1),e.focus())});document.addEventListener("click",t=>{t.target instanceof Node&&!e.contains(t.target)&&!s.contains(t.target)&&n(!1)});matchMedia("(min-width: 761px)").addEventListener("change",()=>n(!1));</script> </body></html> <script type="module">const f=document.querySelector(".article-prose");for(const e of f.querySelectorAll("pre")){const t=e.querySelector("code");if(!t)continue;const c=document.createElement("div");c.className="code-panel";const a=document.createElement("div");a.className="code-toolbar",a.lang="en";const d=document.createElement("span");d.textContent=e.dataset.language??"";const n=document.createElement("button");n.type="button",n.textContent="Copy code",n.setAttribute("aria-live","polite");let l;n.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(t.textContent??""),n.textContent="Copied"}catch{const r=document.createRange();r.selectNodeContents(t);const o=window.getSelection();o?.removeAllRanges(),o?.addRange(r),n.textContent="Code selected"}clearTimeout(l),l=window.setTimeout(()=>{n.textContent="Copy code"},2200)}),e.before(c),a.append(d,n),c.append(a,e)}const i=document.querySelector("#figure-viewer"),p=i.querySelector("figure"),g=p.querySelector("figcaption"),u=new Image;p.prepend(u);for(const e of f.querySelectorAll("img")){if(e.closest("a, button"))continue;const t=document.createElement("button");t.type="button",t.className="zoom-figure",t.setAttribute("aria-label",`Enlarge figure: ${e.alt}`),t.setAttribute("aria-haspopup","dialog"),e.before(t),t.append(e),t.addEventListener("click",()=>{u.src=e.currentSrc||e.src,u.alt=e.alt,g.textContent=e.alt,g.lang=document.documentElement.lang,i.showModal()})}i.querySelector("button").addEventListener("click",()=>i.close());i.addEventListener("click",e=>{e.target===i&&i.close()});const s=new Map;for(const e of document.querySelectorAll(".article-contents a[data-target]")){const t=document.getElementById(e.dataset.target);if(!t)continue;const c=s.get(t)??[];c.push(e),s.set(t,c)}const m=s.keys().next().value;if(m){let e=function(){l=!1;let r=c;for(const o of a){if(o.getBoundingClientRect().top>130)break;r=o}window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2&&(r=d),r!==n&&(n&&s.get(n)?.forEach(o=>o.removeAttribute("aria-current")),s.get(r)?.forEach(o=>o.setAttribute("aria-current","location")),n=r)},t=function(){l||(l=!0,requestAnimationFrame(e))};const c=m,a=[...s.keys()],d=a[a.length-1];let n,l=!1;e(),document.addEventListener("scroll",t,{passive:!0}),window.addEventListener("resize",t),window.addEventListener("load",t)}</script> 
