@@ -1,285 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.1">
-
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yangzongyou.com","root":"/","images":"/images","scheme":"Gemini","darkmode":false,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac","show_result":true},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
-
-    <meta name="description" content="生生不息 Hi, I’m Zongyou Yang — welcome to my site. → About me">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Blog of Yang">
-<meta property="og:url" content="https://yangzongyou.com/index.html">
-<meta property="og:site_name" content="Blog of Yang">
-<meta property="og:description" content="生生不息 Hi, I’m Zongyou Yang — welcome to my site. → About me">
-<meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-06-26T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-06-26T07:52:19.071Z">
-<meta property="article:author" content="Zachary Yang">
-<meta property="article:tag" content="AI">
-<meta property="article:tag" content="Autonomous Driving">
-<meta property="article:tag" content="Deep Learning">
-<meta property="article:tag" content="Time Series">
-<meta name="twitter:card" content="summary">
-
-
-<link rel="canonical" href="https://yangzongyou.com/">
-
-
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":false,"lang":"en","comments":"","permalink":"https://yangzongyou.com/index.html","path":"index.html","title":"Blog of Yang"}</script>
-
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Blog of Yang | Blog of Yang
-</title>
-  
-
-
-
-
-
-
-
-
-  
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
-<script src="/js/third-party/search/local-search.js" defer></script>
-
-
-
-
-
-
-
-  
-  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-
-
-
-
-
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-</head>
-
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
-
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="Toggle navigation bar" role="button">
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">Blog of Yang</p>
-      <i class="logo-line"></i>
-    </a>
-      <p class="site-subtitle" itemprop="description">生生不息</p>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger" aria-label="Search" role="button">
-        <i class="fa fa-search fa-fw fa-lg"></i>
-    </div>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags<span class="badge">0</span></a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories<span class="badge">0</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives<span class="badge">0</span></a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  <div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="Searching..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</header>
-        
-  
-  <aside class="sidebar">
-
-    <div class="sidebar-inner sidebar-overview-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          Table of Contents
-        </li>
-        <li class="sidebar-nav-overview">
-          Overview
-        </li>
-      </ul>
-
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-        </div>
-        <!--/noindex-->
-
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="Zachary Yang"
-      src="/images/kejigou.png">
-  <p class="site-author-name" itemprop="name">Zachary Yang</p>
-  <div class="site-description" itemprop="description">Welcome to my tech-focused blog! My name is Zongyou Yang. I hold a Master's degree from University College London (UCL) and a Bachelor's degree from Queen Mary University of London (QMUL).</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-  </nav>
-</div>
-  <div class="cc-license animated" itemprop="license">
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/en" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></a>
-  </div>
-
-        </div>
-      </div>
-    </div>
-
-    
-  </aside>
-
-
-    </div>
-
-    <div class="main-inner page posts-expand">
-
-
-    
-    
-    
-    <div class="post-block" lang="en"><header class="post-header">
-
-<h1 class="post-title" itemprop="name headline">Blog of Yang
-</h1>
-
-<div class="post-meta-container">
-</div>
-
-</header>
-
-      
-      
-      
-      <div class="post-body">
-          <p><strong>生生不息</strong></p>
-<p>Hi, I’m Zongyou Yang — welcome to my site.</p>
-<p><a href="/about/">→ About me</a></p>
-
-      </div>
-      
-      
-      
-    </div>
-
-    
-    
-
-
-</div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 2020 – 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class="fa fa-heart"></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">Zongyou Yang</span>
-  </div>
-<div class="busuanzi-count">
-    <span class="post-meta-item" id="busuanzi_container_site_uv">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-user"></i>
-      </span>
-      <span class="site-uv" title="Total Visitors">
-        <span id="busuanzi_value_site_uv"></span>
-      </span>
-    </span>
-    <span class="post-meta-item" id="busuanzi_container_site_pv">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-eye"></i>
-      </span>
-      <span class="site-pv" title="Total Views">
-        <span id="busuanzi_value_site_pv"></span>
-      </span>
-    </span>
-</div>
-  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a>
-  </div>
-
-    </div>
-  </footer>
-
-  
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-  </div>
-  <div class="sidebar-dimmer"></div>
-  <div class="back-to-top" role="button" aria-label="Back to top">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-  <div class="reading-progress-bar"></div>
-  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
-
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-
-</body>
-</html>
+<!DOCTYPE html><html lang="en" data-astro-cid-sckkx6r4> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+    try { document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark'); } catch {}
+  </script><title>Zongyou Yang · Imperial College London</title><meta name="description" content="Zongyou Yang’s research, publications, open-source projects, and technical writing at Imperial College London."><meta property="og:title" content="Zongyou Yang · Imperial College London"><meta property="og:description" content="Zongyou Yang’s research, publications, open-source projects, and technical writing at Imperial College London."><meta property="og:image" content="https://yangzongyou.com/images/portrait.jpg"><link rel="canonical" href="https://yangzongyou.com/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Zongyou Yang · Blog" href="/rss.xml"><link rel="stylesheet" href="/_astro/_id_.D-jG1Ta6.css">
+<link rel="stylesheet" href="/_astro/index.CiFoqFTq.css">
+<link rel="stylesheet" href="/_astro/index.IccNG2BF.css">
+<style>.release-grid[data-astro-cid-d4mtjuvi]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}.release-card[data-astro-cid-d4mtjuvi]{display:flex;flex-direction:column;padding:clamp(1.2rem,3vw,1.8rem);border:1px solid var(--border);border-radius:.65rem;background:var(--surface)}.release-card[data-astro-cid-d4mtjuvi] h3[data-astro-cid-d4mtjuvi],.research[data-astro-cid-d4mtjuvi] h3[data-astro-cid-d4mtjuvi]{font-family:var(--serif);font-weight:550;font-size:clamp(1.3rem,2.4vw,1.6rem);line-height:1.23;letter-spacing:-.025em;margin:0;overflow-wrap:anywhere}.subtitle[data-astro-cid-d4mtjuvi]{margin:.45rem 0 .9rem;font-size:.88rem;font-weight:550;color:var(--accent);line-height:1.5}.description[data-astro-cid-d4mtjuvi],.research[data-astro-cid-d4mtjuvi] p[data-astro-cid-d4mtjuvi]{margin:0;color:var(--secondary);font-size:.92rem;line-height:1.65}.metrics[data-astro-cid-d4mtjuvi]{list-style:none;padding:.9rem 0;margin:1.1rem 0 .7rem;border-block:1px solid var(--border)}.metrics[data-astro-cid-d4mtjuvi] li[data-astro-cid-d4mtjuvi]{font-family:var(--mono);font-size:.79rem;line-height:1.85}.stack[data-astro-cid-d4mtjuvi]{font-size:.78rem;color:var(--secondary);line-height:1.6;margin:0 0 1.15rem}.links[data-astro-cid-d4mtjuvi]{margin-top:auto;display:flex;flex-wrap:wrap;gap:1.2rem}.links[data-astro-cid-d4mtjuvi] a[data-astro-cid-d4mtjuvi],.research-row[data-astro-cid-d4mtjuvi] a[data-astro-cid-d4mtjuvi]{color:var(--accent);font-size:.83rem;font-weight:600;text-decoration:none}.links[data-astro-cid-d4mtjuvi] a[data-astro-cid-d4mtjuvi]:hover,.research-row[data-astro-cid-d4mtjuvi] a[data-astro-cid-d4mtjuvi]:hover{text-decoration:underline;text-underline-offset:.15em}.section-title[data-astro-cid-d4mtjuvi]{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2rem);font-weight:500;letter-spacing:-.03em;margin:0 0 1.2rem}.research[data-astro-cid-d4mtjuvi]{margin-top:clamp(2.9rem,6vw,4.5rem)}.research-row[data-astro-cid-d4mtjuvi]{display:grid;grid-template-columns:minmax(12rem,1fr) 2fr;gap:1.75rem;padding:1.5rem 0;border-top:1px solid var(--border)}.research-row[data-astro-cid-d4mtjuvi] h3[data-astro-cid-d4mtjuvi]{font-size:1.3rem}.research-row[data-astro-cid-d4mtjuvi] a[data-astro-cid-d4mtjuvi]{display:inline-block;margin-top:.3rem}@media(max-width:700px){.release-grid[data-astro-cid-d4mtjuvi],.research-row[data-astro-cid-d4mtjuvi]{grid-template-columns:minmax(0,1fr)}.research-row[data-astro-cid-d4mtjuvi]{gap:.6rem}}
+.post-metadata[data-astro-cid-qtyrxm4s]{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .75rem;font:.735rem/1.55 var(--mono);color:var(--secondary)}.category[data-astro-cid-qtyrxm4s]{color:var(--accent)}a[data-astro-cid-qtyrxm4s].category{text-decoration:none}a[data-astro-cid-qtyrxm4s].category:hover{text-decoration:underline}time[data-astro-cid-qtyrxm4s],.duration[data-astro-cid-qtyrxm4s]{white-space:nowrap}abbr[data-astro-cid-qtyrxm4s]{border:1px solid var(--border);border-radius:4px;background:var(--subtle);padding:0 .3rem;text-decoration:none;color:var(--secondary);font-size:.65rem}
+</style></head> <body data-astro-cid-sckkx6r4> <a class="skip-link" href="#main-content" data-astro-cid-sckkx6r4>Skip to content</a> <header class="site-header" data-astro-cid-sckkx6r4> <div class="container header-inner" data-astro-cid-sckkx6r4> <a href="/" class="brand" aria-label="Zongyou Yang, home" data-astro-cid-sckkx6r4><img src="/favicon.svg" alt="" width="34" height="34" data-astro-cid-sckkx6r4>Zongyou Yang</a> <nav class="main-nav" id="main-nav" aria-label="Main navigation" data-astro-cid-sckkx6r4> <a href="/" aria-current="page" data-astro-cid-sckkx6r4>Home</a><a href="/publications/" data-astro-cid-sckkx6r4>Publications</a><a href="/projects/" data-astro-cid-sckkx6r4>Projects</a><a href="/experience/" data-astro-cid-sckkx6r4>Experience</a><a href="/blog/" data-astro-cid-sckkx6r4>Blog</a> </nav> <div class="nav-actions" data-astro-cid-sckkx6r4> <button type="button" class="nav-button theme-switch" aria-label="Dark theme" aria-pressed="false" title="Toggle light or dark theme" data-astro-cid-sckkx6r4> <span class="moon" data-astro-cid-sckkx6r4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7Z"></path></svg></span><span class="sun" data-astro-cid-sckkx6r4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0"></path></svg></span> </button> <button type="button" class="nav-button menu-toggle" aria-label="Menu" aria-controls="main-nav" aria-expanded="false" data-astro-cid-sckkx6r4><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button> </div> </div> </header> <main id="main-content" data-astro-cid-sckkx6r4> <section class="hero" aria-labelledby="name" data-astro-cid-j7pv25f6> <div class="container hero-grid" data-astro-cid-j7pv25f6> <div class="intro" data-astro-cid-j7pv25f6> <div class="school" data-astro-cid-j7pv25f6>Dyson School of Design Engineering</div> <h1 id="name" data-astro-cid-j7pv25f6>Zongyou Yang <span lang="zh" data-astro-cid-j7pv25f6>杨宗祐</span></h1> <p class="headline" data-astro-cid-j7pv25f6>PhD Student · Imperial College London</p> <p class="bio" data-astro-cid-j7pv25f6>I am an incoming PhD student (September 2026) at the <strong>Dyson School of Design Engineering, Imperial College London</strong>, advised by <strong>Prof. Sam Cooper</strong>. I study <strong>LLM agents</strong> and <strong>multi-agent systems</strong>, connecting inference-scale AI infrastructure with long-horizon agent reliability, interpretable AI, and AI for scientific discovery.</p> <div class="contacts" data-astro-cid-j7pv25f6> <span class="email-control" data-astro-cid-j7pv25f6> <a href="mailto:zy2926@ic.ac.uk" aria-label="Email zy2926@ic.ac.uk" data-astro-cid-j7pv25f6><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h18v13H3z M3.5 6l8.5 7 8.5-7"></path></svg>Email</a> <button id="copy-email" type="button" data-email="zy2926@ic.ac.uk" aria-label="Copy email address" title="Copy zy2926@ic.ac.uk" data-astro-cid-j7pv25f6><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"></path></svg></button> </span> <a class="social" href="https://scholar.google.com/citations?user=SpY_LM8AAAAJ" data-astro-cid-j7pv25f6><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v5c3.3 2.7 8.7 2.7 12 0v-5m4-2v7"></path></svg>Google Scholar</a> <a class="social" href="https://github.com/tongjiu123" data-astro-cid-j7pv25f6><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20c-4 .9-4-2-6-2.5m12 4v-3.7c0-1-.3-1.7-.8-2.1 2.7-.3 5.6-1.3 5.6-6.1a4.8 4.8 0 0 0-1.3-3.3c.1-.4.5-1.6-.1-3.2 0 0-1.1-.3-3.5 1.3a12 12 0 0 0-6.4 0C6.1 2.8 5 3.1 5 3.1c-.5 1.6-.2 2.8 0 3.2A4.8 4.8 0 0 0 3.7 9.6c0 4.8 2.9 5.8 5.7 6.1-.5.4-.8 1.1-.8 2.1v3.7"></path></svg>GitHub</a> <a class="social" href="https://huggingface.co/XiaoYouou" data-astro-cid-j7pv25f6>Hugging Face<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a> <a class="social" href="https://www.linkedin.com/in/zongyou-y-582660236/" data-astro-cid-j7pv25f6><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9v10m0-14h.01M10 19V9m0 4.5a4.5 4.5 0 0 1 9 0V19"></path></svg>LinkedIn</a> <a class="social" href="https://www.zhihu.com/people/yzyroy" data-astro-cid-j7pv25f6>Zhihu<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a> <output class="copy-status" id="email-status" aria-live="polite" data-astro-cid-j7pv25f6></output> </div> </div> <figure class="portrait-block" data-astro-cid-j7pv25f6> <div class="photo-mat" data-astro-cid-j7pv25f6><img src="/images/portrait.jpg" width="960" height="720" alt="Zongyou Yang in the mountains" fetchpriority="high" data-astro-cid-j7pv25f6></div> <figcaption data-astro-cid-j7pv25f6><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0ZM14 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0"></path></svg><span data-astro-cid-j7pv25f6><span class="based-in" data-astro-cid-j7pv25f6>Based in </span>London, UK</span></figcaption> </figure> </div> </section> <div class="container" data-astro-cid-j7pv25f6> <div class="overview" data-astro-cid-j7pv25f6> <section aria-labelledby="highlights" class="highlights" data-astro-cid-j7pv25f6> <h2 id="highlights" data-astro-cid-j7pv25f6>Recent highlights</h2> <ul class="news-list" data-astro-cid-zmm3bjuf><li data-astro-cid-zmm3bjuf> <span class="date" data-astro-cid-zmm3bjuf>2026.11</span> <div data-astro-cid-zmm3bjuf><strong>NEIGHBOR</strong> accepted for oral presentation at the <strong>HUMANE-LLM 2027 Workshop at ACM IUI 2027</strong>. <a href="https://arxiv.org/abs/2611.01836" data-astro-cid-zmm3bjuf>arXiv:2611.01836</a></div> </li><li data-astro-cid-zmm3bjuf> <span class="date" data-astro-cid-zmm3bjuf>2026.09</span> <div data-astro-cid-zmm3bjuf>Starting my PhD at <strong>Imperial College London</strong>, in the Dyson School of Design Engineering, advised by Prof. Sam Cooper. </div> </li><li data-astro-cid-zmm3bjuf> <span class="date" data-astro-cid-zmm3bjuf>2026.09</span> <div data-astro-cid-zmm3bjuf>Released <strong>Fusion-MoA</strong> and open-sourced the framework on GitHub. It reaches <strong>85.4% (76/89)</strong> on Terminal-Bench 2.1. <a href="https://arxiv.org/abs/2609.26080" data-astro-cid-zmm3bjuf>arXiv:2609.26080</a></div> </li></ul>  <details class="more-news" data-astro-cid-j7pv25f6><summary data-astro-cid-j7pv25f6><span data-astro-cid-j7pv25f6>More highlights</span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="news-list" data-astro-cid-zmm3bjuf><li data-astro-cid-zmm3bjuf> <span class="date" data-astro-cid-zmm3bjuf>2026.07</span> <div data-astro-cid-zmm3bjuf>Released <strong>Accuracy Hides How Language Models Fail</strong>, a study of LLM failure states under matched output budgets. <a href="https://arxiv.org/abs/2607.24268" data-astro-cid-zmm3bjuf>arXiv:2607.24268</a></div> </li><li data-astro-cid-zmm3bjuf> <span class="date" data-astro-cid-zmm3bjuf>2026.06</span> <div data-astro-cid-zmm3bjuf>Joined <strong>NovaStack</strong> in Singapore as an AI Infra &amp; LLM Agent Research Intern. Open-sourced the Apache-2.0 <strong>Qwen4-35B-A3B W8A8-INT8</strong> multimodal 1M-context quantization pipeline on Hugging Face. </div> </li><li data-astro-cid-zmm3bjuf> <span class="date" data-astro-cid-zmm3bjuf>2026</span> <div data-astro-cid-zmm3bjuf><strong>Control Under Compression</strong> accepted for oral presentation at <strong>DAI 2026</strong> in Hong Kong. Additional papers accepted at <strong>ICAAI 2026</strong>, <strong>Information Security Research</strong> (SkillSieve), <strong>ICIVC 2026</strong>, and <strong>BIOTC 2026</strong>. </div> </li><li data-astro-cid-zmm3bjuf> <span class="date" data-astro-cid-zmm3bjuf>2025.09</span> <div data-astro-cid-zmm3bjuf>Graduated with <strong>Distinction</strong> from <strong>UCL</strong> with an MSc in Computer Graphics, Vision and Imaging. My thesis received an <strong>A</strong>. </div> </li></ul> </details> </section> <aside class="interests" data-astro-cid-j7pv25f6> <h2 data-astro-cid-j7pv25f6>Research interests</h2> <ul data-astro-cid-j7pv25f6><li data-astro-cid-j7pv25f6>LLM Agents</li><li data-astro-cid-j7pv25f6>Agentic AI</li><li data-astro-cid-j7pv25f6>Multi-Agent Systems</li><li data-astro-cid-j7pv25f6>Long-Horizon Agent Reliability</li><li data-astro-cid-j7pv25f6>Interpretable AI</li><li data-astro-cid-j7pv25f6>AI for Scientific Discovery</li></ul> <details class="background" data-astro-cid-j7pv25f6><summary data-astro-cid-j7pv25f6>Academic background <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><p data-astro-cid-j7pv25f6>I completed my MSc in Computer Graphics, Vision and Imaging with <strong>Distinction</strong> at <strong>University College London (UCL)</strong>, supervised by Prof. Chris Xiaoxuan Lu, and earned my BEng with <strong>First Class Honours (Top 6%)</strong> from the joint programme of <strong>Queen Mary University of London (QMUL)</strong> and <strong>Beijing University of Posts and Telecommunications (BUPT)</strong>. Across internships at <strong>NovaStack</strong> (Singapore), <strong>Peking University Wuhan AI Research Institute</strong>, <strong>TG0 Ltd.</strong> (London), and <strong>4Paradigm</strong>, I worked on MoE quantization and distributed serving, long-horizon orchestration with <strong>Fusion-MoA</strong>, agent security with <strong>SkillSieve</strong>, and interpretable 3D and spatiotemporal AI.</p><a href="/experience/" data-astro-cid-j7pv25f6>Full experience <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></details> </aside> </div> <section class="home-section" data-astro-cid-j7pv25f6> <div class="section-head" data-astro-cid-j7pv25f6><h2 data-astro-cid-j7pv25f6>Selected publications</h2><a href="/publications/" data-astro-cid-j7pv25f6>All publications <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></div> <div class="publication-list compact" data-publications data-astro-cid-6xvsomcu>  <article class="paper" data-type="workshop" data-oral="true" data-first-author="true" data-search="neighbor: aligning service behaviour and evidence use in an llm agent for community resident services zongyou yang yinghan hou xiaokun yang humane-llm 2027 workshop at acm iui 2027 (ceur workshop proceedings) acm iui 2027 workshop 2027 llm agents alignment rag" data-astro-cid-6xvsomcu> <div class="year" data-astro-cid-6xvsomcu>2027</div> <div class="paper-body" data-astro-cid-6xvsomcu> <div class="venue" data-astro-cid-6xvsomcu> <span data-astro-cid-6xvsomcu>ACM IUI 2027 Workshop</span> <span class="oral" data-astro-cid-6xvsomcu>Oral Presentation</span> </div> <h3 data-astro-cid-6xvsomcu="true">NEIGHBOR: Aligning Service Behaviour and Evidence Use in an LLM Agent for Community Resident Services</h3> <p class="authors" data-astro-cid-6xvsomcu><strong data-astro-cid-6xvsomcu>Zongyou Yang</strong>, Yinghan Hou, Xiaokun Yang</p>  <div class="resources" data-astro-cid-6xvsomcu> <a href="https://arxiv.org/abs/2611.01836" data-astro-cid-6xvsomcu>arXiv:2611.01836 <span aria-hidden="true" data-astro-cid-6xvsomcu>↗</span></a>  <details data-astro-cid-6xvsomcu> <summary aria-label="Show BibTeX for NEIGHBOR: Aligning Service Behaviour and Evidence Use in an LLM Agent for Community Resident Services" data-astro-cid-6xvsomcu>BibTeX</summary> <div class="citation" data-astro-cid-6xvsomcu> <pre tabindex="0" data-astro-cid-6xvsomcu><code data-astro-cid-6xvsomcu>@inproceedings{yang2027neighbor,
+  title = {{NEIGHBOR: Aligning Service Behaviour and Evidence Use in an LLM Agent for Community Resident Services}},
+  author = {Zongyou Yang and Yinghan Hou and Xiaokun Yang},
+  year = {2027},
+  booktitle = {HUMANE-LLM 2027 Workshop at ACM IUI 2027 (CEUR Workshop Proceedings)},
+  note = {Accepted for oral presentation},
+  eprint = {2611.01836},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2611.01836}
+}</code></pre> <button type="button" class="copy-citation" data-copy hidden data-astro-cid-6xvsomcu>Copy BibTeX</button> <span class="copy-status" role="status" data-astro-cid-6xvsomcu></span> </div> </details> </div> </div> </article><article class="paper" data-type="conference" data-oral="true" data-first-author="false" data-search="control under compression: reliability frontiers for tool-using agents yinghan hou zongyou yang international conference on distributed artificial intelligence (dai 2026), hong kong dai 2026 2026 tool-using agents reliability" data-astro-cid-6xvsomcu> <div class="year" data-astro-cid-6xvsomcu>2026</div> <div class="paper-body" data-astro-cid-6xvsomcu> <div class="venue" data-astro-cid-6xvsomcu> <span data-astro-cid-6xvsomcu>DAI 2026</span> <span class="oral" data-astro-cid-6xvsomcu>Oral Presentation</span> </div> <h3 data-astro-cid-6xvsomcu="true">Control Under Compression: Reliability Frontiers for Tool-Using Agents</h3> <p class="authors" data-astro-cid-6xvsomcu>Yinghan Hou, <strong data-astro-cid-6xvsomcu>Zongyou Yang</strong></p>  <div class="resources" data-astro-cid-6xvsomcu>   <details data-astro-cid-6xvsomcu> <summary aria-label="Show BibTeX for Control Under Compression: Reliability Frontiers for Tool-Using Agents" data-astro-cid-6xvsomcu>BibTeX</summary> <div class="citation" data-astro-cid-6xvsomcu> <pre tabindex="0" data-astro-cid-6xvsomcu><code data-astro-cid-6xvsomcu>@inproceedings{hou2026compression,
+  title = {{Control Under Compression: Reliability Frontiers for Tool-Using Agents}},
+  author = {Yinghan Hou and Zongyou Yang},
+  year = {2026},
+  booktitle = {International Conference on Distributed Artificial Intelligence (DAI 2026), Hong Kong},
+  note = {Accepted for oral presentation}
+}</code></pre> <button type="button" class="copy-citation" data-copy hidden data-astro-cid-6xvsomcu>Copy BibTeX</button> <span class="copy-status" role="status" data-astro-cid-6xvsomcu></span> </div> </details> </div> </div> </article><article class="paper" data-type="preprint" data-oral="false" data-first-author="true" data-search="collective reasoning, single-writer execution: fusion-moa for long-horizon agents zongyou yang yinghan hou b. su e. zhao arxiv preprint arxiv:2609.26080 arxiv 2026 2026 multi-agent systems long-horizon agents ai infra" data-astro-cid-6xvsomcu> <div class="year" data-astro-cid-6xvsomcu>2026</div> <div class="paper-body" data-astro-cid-6xvsomcu> <div class="venue" data-astro-cid-6xvsomcu> <span data-astro-cid-6xvsomcu>arXiv 2026</span>  </div> <h3 data-astro-cid-6xvsomcu="true">Collective Reasoning, Single-Writer Execution: Fusion-MoA for Long-Horizon Agents</h3> <p class="authors" data-astro-cid-6xvsomcu><strong data-astro-cid-6xvsomcu>Zongyou Yang</strong>, Yinghan Hou, B. Su, E. Zhao</p>  <div class="resources" data-astro-cid-6xvsomcu> <a href="https://arxiv.org/abs/2609.26080" data-astro-cid-6xvsomcu>arXiv:2609.26080 <span aria-hidden="true" data-astro-cid-6xvsomcu>↗</span></a> <a href="https://github.com/tongjiu123/Fusion-MoA" data-astro-cid-6xvsomcu>Code <span aria-hidden="true" data-astro-cid-6xvsomcu>↗</span></a> <details data-astro-cid-6xvsomcu> <summary aria-label="Show BibTeX for Collective Reasoning, Single-Writer Execution: Fusion-MoA for Long-Horizon Agents" data-astro-cid-6xvsomcu>BibTeX</summary> <div class="citation" data-astro-cid-6xvsomcu> <pre tabindex="0" data-astro-cid-6xvsomcu><code data-astro-cid-6xvsomcu>@misc{yang2026fusionmoa,
+  title = {{Collective Reasoning, Single-Writer Execution: Fusion-MoA for Long-Horizon Agents}},
+  author = {Zongyou Yang and Yinghan Hou and B. Su and E. Zhao},
+  year = {2026},
+  eprint = {2609.26080},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2609.26080}
+}</code></pre> <button type="button" class="copy-citation" data-copy hidden data-astro-cid-6xvsomcu>Copy BibTeX</button> <span class="copy-status" role="status" data-astro-cid-6xvsomcu></span> </div> </details> </div> </div> </article><article class="paper" data-type="preprint" data-oral="false" data-first-author="true" data-search="accuracy hides how language models fail: measuring failure states under matched output budgets zongyou yang yinghan hou arxiv preprint arxiv:2607.24268 arxiv 2026 2026 llm evaluation reliability" data-astro-cid-6xvsomcu> <div class="year" data-astro-cid-6xvsomcu>2026</div> <div class="paper-body" data-astro-cid-6xvsomcu> <div class="venue" data-astro-cid-6xvsomcu> <span data-astro-cid-6xvsomcu>arXiv 2026</span>  </div> <h3 data-astro-cid-6xvsomcu="true">Accuracy Hides How Language Models Fail: Measuring Failure States Under Matched Output Budgets</h3> <p class="authors" data-astro-cid-6xvsomcu><strong data-astro-cid-6xvsomcu>Zongyou Yang</strong>, Yinghan Hou</p>  <div class="resources" data-astro-cid-6xvsomcu> <a href="https://arxiv.org/abs/2607.24268" data-astro-cid-6xvsomcu>arXiv:2607.24268 <span aria-hidden="true" data-astro-cid-6xvsomcu>↗</span></a>  <details data-astro-cid-6xvsomcu> <summary aria-label="Show BibTeX for Accuracy Hides How Language Models Fail: Measuring Failure States Under Matched Output Budgets" data-astro-cid-6xvsomcu>BibTeX</summary> <div class="citation" data-astro-cid-6xvsomcu> <pre tabindex="0" data-astro-cid-6xvsomcu><code data-astro-cid-6xvsomcu>@misc{yang2026accuracy,
+  title = {{Accuracy Hides How Language Models Fail: Measuring Failure States Under Matched Output Budgets}},
+  author = {Zongyou Yang and Yinghan Hou},
+  year = {2026},
+  eprint = {2607.24268},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2607.24268}
+}</code></pre> <button type="button" class="copy-citation" data-copy hidden data-astro-cid-6xvsomcu>Copy BibTeX</button> <span class="copy-status" role="status" data-astro-cid-6xvsomcu></span> </div> </details> </div> </div> </article><article class="paper" data-type="conference" data-oral="false" data-first-author="true" data-search="when the judge changes, so does the measurement: auditing llm-as-judge reliability zongyou yang yinghan hou xiaokun yang 10th international conference on advances in artificial intelligence (icaai 2026), london, uk icaai 2026 2026 llm-as-judge evaluation" data-astro-cid-6xvsomcu> <div class="year" data-astro-cid-6xvsomcu>2026</div> <div class="paper-body" data-astro-cid-6xvsomcu> <div class="venue" data-astro-cid-6xvsomcu> <span data-astro-cid-6xvsomcu>ICAAI 2026</span>  </div> <h3 data-astro-cid-6xvsomcu="true">When the Judge Changes, So Does the Measurement: Auditing LLM-as-Judge Reliability</h3> <p class="authors" data-astro-cid-6xvsomcu><strong data-astro-cid-6xvsomcu>Zongyou Yang</strong>, Yinghan Hou, Xiaokun Yang</p>  <div class="resources" data-astro-cid-6xvsomcu>   <details data-astro-cid-6xvsomcu> <summary aria-label="Show BibTeX for When the Judge Changes, So Does the Measurement: Auditing LLM-as-Judge Reliability" data-astro-cid-6xvsomcu>BibTeX</summary> <div class="citation" data-astro-cid-6xvsomcu> <pre tabindex="0" data-astro-cid-6xvsomcu><code data-astro-cid-6xvsomcu>@inproceedings{yang2026judge,
+  title = {{When the Judge Changes, So Does the Measurement: Auditing LLM-as-Judge Reliability}},
+  author = {Zongyou Yang and Yinghan Hou and Xiaokun Yang},
+  year = {2026},
+  booktitle = {10th International Conference on Advances in Artificial Intelligence (ICAAI 2026), London, UK},
+  note = {Accepted}
+}</code></pre> <button type="button" class="copy-citation" data-copy hidden data-astro-cid-6xvsomcu>Copy BibTeX</button> <span class="copy-status" role="status" data-astro-cid-6xvsomcu></span> </div> </details> </div> </div> </article><article class="paper" data-type="journal" data-oral="false" data-first-author="false" data-search="skillsieve: a hierarchical triage framework for detecting malicious ai agent skills yinghan hou zongyou yang z. pang s. min s. wang h. yu x. chen x. ma information security research info. sec. research 2026 2026 agent security multi-llm debate" data-astro-cid-6xvsomcu> <div class="year" data-astro-cid-6xvsomcu>2026</div> <div class="paper-body" data-astro-cid-6xvsomcu> <div class="venue" data-astro-cid-6xvsomcu> <span data-astro-cid-6xvsomcu>Info. Sec. Research 2026</span>  </div> <h3 data-astro-cid-6xvsomcu="true">SkillSieve: A Hierarchical Triage Framework for Detecting Malicious AI Agent Skills</h3> <p class="authors" data-astro-cid-6xvsomcu>Yinghan Hou, <strong data-astro-cid-6xvsomcu>Zongyou Yang</strong>, Z. Pang, S. Min, S. Wang, H. Yu, X. Chen, X. Ma</p>  <div class="resources" data-astro-cid-6xvsomcu>   <details data-astro-cid-6xvsomcu> <summary aria-label="Show BibTeX for SkillSieve: A Hierarchical Triage Framework for Detecting Malicious AI Agent Skills" data-astro-cid-6xvsomcu>BibTeX</summary> <div class="citation" data-astro-cid-6xvsomcu> <pre tabindex="0" data-astro-cid-6xvsomcu><code data-astro-cid-6xvsomcu>@article{hou2026skillsieve,
+  title = {{SkillSieve: A Hierarchical Triage Framework for Detecting Malicious AI Agent Skills}},
+  author = {Yinghan Hou and Zongyou Yang and Z. Pang and S. Min and S. Wang and H. Yu and X. Chen and X. Ma},
+  year = {2026},
+  journal = {Information Security Research},
+  note = {Accepted}
+}</code></pre> <button type="button" class="copy-citation" data-copy hidden data-astro-cid-6xvsomcu>Copy BibTeX</button> <span class="copy-status" role="status" data-astro-cid-6xvsomcu></span> </div> </details> </div> </div> </article>  </div> <script type="module">for(const a of document.querySelectorAll("[data-publications]")){const n=a.querySelector("[data-controls]");if(n){const o=n.querySelector("input"),s=n.querySelector("[data-count]"),c=a.querySelector(".no-results"),r=Array.from(n.querySelectorAll("[data-filter]")),l=Array.from(a.querySelectorAll("[data-type]"));let t="all";const u=()=>{const i=o.value.trim().toLowerCase().split(/\s+/),f=t==="oral"||t==="first-author"?`data-${t}`:null;let d=0;for(const e of l){const y=f?e.getAttribute(f)==="true":t==="all"||e.dataset.type===t;e.hidden=!y||!i.every(p=>e.dataset.search.includes(p)),e.hidden||d++}for(const e of r)e.setAttribute("aria-pressed",String(e.dataset.filter===t));s.textContent=`${d} ${d===1?"entry":"entries"}`,c.hidden=d!==0};for(const i of r)i.addEventListener("click",()=>{t=i.dataset.filter,u()});o.addEventListener("input",u),n.hidden=!1}for(const o of a.querySelectorAll("[data-copy]"))o.hidden=!1,o.addEventListener("click",async()=>{const s=o.parentElement,c=s.querySelector("code"),r=s.querySelector('[role="status"]');try{await navigator.clipboard.writeText(c.textContent??""),r.textContent="Copied"}catch{const l=document.createRange();l.selectNodeContents(c);const t=window.getSelection();t?.removeAllRanges(),t?.addRange(l),r.textContent="Citation selected for copying"}})}</script>  </section> <section class="home-section" data-astro-cid-j7pv25f6> <div class="section-head" data-astro-cid-j7pv25f6><h2 data-astro-cid-j7pv25f6>Open-source releases</h2><a href="/projects/" data-astro-cid-j7pv25f6>All projects <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></div> <div class="release-grid" data-astro-cid-d4mtjuvi><article class="release-card" data-astro-cid-d4mtjuvi><h3 data-astro-cid-d4mtjuvi>Fusion-MoA-Pioneer</h3><p class="subtitle" data-astro-cid-d4mtjuvi>Long-Horizon Tool-Agent Multi-Model Collaborative Framework</p><p class="description" data-astro-cid-d4mtjuvi>An executor-anchored Mixture-of-Agents serving framework with cache-preserving consultation, congestion bypass, and hard thinking-budget governance behind a unified OpenAI-compatible API.</p><ul class="metrics" aria-label="Project metrics" data-astro-cid-d4mtjuvi><li data-astro-cid-d4mtjuvi>85.4% (76/89) Terminal-Bench 2.1</li><li data-astro-cid-d4mtjuvi>&lt;1% Specialist Token Overhead</li><li data-astro-cid-d4mtjuvi>OpenAI-Compatible API</li></ul><p class="stack" data-astro-cid-d4mtjuvi>Python · Multi-Agent Systems · vLLM · Prefix Caching</p><div class="links" data-astro-cid-d4mtjuvi><a href="https://github.com/tongjiu123/Fusion-MoA" data-astro-cid-d4mtjuvi>GitHub<span aria-hidden="true" data-astro-cid-d4mtjuvi>↗</span></a><a href="https://arxiv.org/abs/2609.26080" data-astro-cid-d4mtjuvi>Paper<span aria-hidden="true" data-astro-cid-d4mtjuvi>↗</span></a></div></article><article class="release-card" data-astro-cid-d4mtjuvi><h3 data-astro-cid-d4mtjuvi>Qwen4-35B-A3B-W8A8-INT8-NovaStack-MetaX-MM</h3><p class="subtitle" data-astro-cid-d4mtjuvi>Apache-2.0 1M-Context Multimodal Quantization &amp; MetaX C550 Kernels</p><p class="description" data-astro-cid-d4mtjuvi>An Apache-2.0 W8A8-INT8 multimodal quantization pipeline for Qwen4-35B-A3B on MetaX C550 GPUs. Triton/FlagOS MoE operator patches support 1M-context inference, with the vision tower and sensitive layers in BF16, tensor parallelism, and speculative decoding tuning.</p><ul class="metrics" aria-label="Project metrics" data-astro-cid-d4mtjuvi><li data-astro-cid-d4mtjuvi>1.4 → 150+ tok/s Decode</li><li data-astro-cid-d4mtjuvi>2.7× Node Throughput</li><li data-astro-cid-d4mtjuvi>100% Recall @ 931K</li></ul><p class="stack" data-astro-cid-d4mtjuvi>vLLM · Triton · MetaX C550 · W8A8-INT8 · MoE</p><div class="links" data-astro-cid-d4mtjuvi><a href="https://huggingface.co/XiaoYouou/Qwen4-35B-A3B-MetaX-W8A8-INT8-MM" data-astro-cid-d4mtjuvi>Hugging Face<span aria-hidden="true" data-astro-cid-d4mtjuvi>↗</span></a></div></article></div> </section> <section class="home-section" id="latest-writing" aria-labelledby="latest-writing-title" data-astro-cid-j7pv25f6> <div class="section-head" data-astro-cid-j7pv25f6><h2 id="latest-writing-title" data-astro-cid-j7pv25f6>Latest technical writing</h2><a href="/blog/" data-astro-cid-j7pv25f6>All posts <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></div> <div class="writing-grid" data-astro-cid-j7pv25f6> <article class="writing-card" data-astro-cid-j7pv25f6> <div class="post-metadata" lang="en" data-astro-cid-qtyrxm4s> <time datetime="2023-07-24T00:00:00.000Z" data-astro-cid-qtyrxm4s>24 Jul 2023</time> <span class="category" data-astro-cid-qtyrxm4s>Paper</span> <span class="duration" data-astro-cid-qtyrxm4s>9 min read</span> <abbr title="Chinese" data-astro-cid-qtyrxm4s>ZH</abbr> </div>  <h3 lang="zh" data-astro-cid-j7pv25f6><a href="/blog/scale-oij/" data-astro-cid-j7pv25f6>Scale-OIJ：OpenMLDB 在多核处理器上的在线区间连接</a></h3> <p lang="zh" data-astro-cid-j7pv25f6>梳理在线区间连接中的乱序数据、共享处理与动态负载均衡，并结合跳表代码阅读 Scale-OIJ 算法。</p> </article><article class="writing-card" data-astro-cid-j7pv25f6> <div class="post-metadata" lang="en" data-astro-cid-qtyrxm4s> <time datetime="2023-07-22T00:00:00.000Z" data-astro-cid-qtyrxm4s>22 Jul 2023</time> <span class="category" data-astro-cid-qtyrxm4s>Paper</span> <span class="duration" data-astro-cid-qtyrxm4s>19 min read</span> <abbr title="Chinese" data-astro-cid-qtyrxm4s>ZH</abbr> </div>  <h3 lang="zh" data-astro-cid-j7pv25f6><a href="/blog/bevfusion/" data-astro-cid-j7pv25f6>BEVFusion: A Simple and Robust LiDAR-Camera Fusion Framework</a></h3> <p lang="zh" data-astro-cid-j7pv25f6>BEVFusion 如何在鸟瞰图空间融合激光雷达与多视角相机特征，并在传感器故障时维持 3D 目标检测性能。</p> </article><article class="writing-card" data-astro-cid-j7pv25f6> <div class="post-metadata" lang="en" data-astro-cid-qtyrxm4s> <time datetime="2023-07-22T00:00:00.000Z" data-astro-cid-qtyrxm4s>22 Jul 2023</time> <span class="category" data-astro-cid-qtyrxm4s>Paper</span> <span class="duration" data-astro-cid-qtyrxm4s>3 min read</span> <abbr title="Chinese" data-astro-cid-qtyrxm4s>ZH</abbr> </div>  <h3 lang="zh" data-astro-cid-j7pv25f6><a href="/blog/cobevt/" data-astro-cid-j7pv25f6>CoBEVT：稀疏 Transformer 做协作 BEV 语义分割</a></h3> <p lang="zh" data-astro-cid-j7pv25f6>从单车多视角特征到多车协作，梳理 Fused Axial Attention 的设计及其在 BEV 分割中的应用。</p> </article><article class="writing-card" data-astro-cid-j7pv25f6> <div class="post-metadata" lang="en" data-astro-cid-qtyrxm4s> <time datetime="2023-07-22T00:00:00.000Z" data-astro-cid-qtyrxm4s>22 Jul 2023</time> <span class="category" data-astro-cid-qtyrxm4s>Paper</span> <span class="duration" data-astro-cid-qtyrxm4s>5 min read</span> <abbr title="Chinese" data-astro-cid-qtyrxm4s>ZH</abbr> </div>  <h3 lang="zh" data-astro-cid-j7pv25f6><a href="/blog/deeptime/" data-astro-cid-j7pv25f6>DeepTime: Learning Deep Time-index Models for Time Series Forecasting</a></h3> <p lang="zh" data-astro-cid-j7pv25f6>用时间索引神经表示和闭式岭回归理解 DeepTime 的元学习过程，以及它对多变量时间序列的预测。</p> </article> </div> </section> </div> </main> <footer class="site-footer" data-astro-cid-sckkx6r4> <div class="container footer-inner" data-astro-cid-sckkx6r4> <span data-astro-cid-sckkx6r4>© 2026 Zongyou Yang <span class="footer-separator" data-astro-cid-sckkx6r4>/</span> <span lang="zh" data-astro-cid-sckkx6r4>杨宗祐</span></span> <nav aria-label="Contact and profiles" data-astro-cid-sckkx6r4> <a href="mailto:zy2926@ic.ac.uk" data-astro-cid-sckkx6r4>Email</a> <a href="https://scholar.google.com/citations?user=SpY_LM8AAAAJ" data-astro-cid-sckkx6r4>Google Scholar</a> <a href="https://github.com/tongjiu123" data-astro-cid-sckkx6r4>GitHub</a> <a href="https://huggingface.co/XiaoYouou" data-astro-cid-sckkx6r4>Hugging Face</a> <a href="https://www.linkedin.com/in/zongyou-y-582660236/" data-astro-cid-sckkx6r4>LinkedIn</a> <a href="https://www.zhihu.com/people/yzyroy" data-astro-cid-sckkx6r4>Zhihu</a> <a href="/rss.xml" data-astro-cid-sckkx6r4>RSS</a> </nav> </div> </footer> <script type="module">const c=document.documentElement,a=document.querySelector(".theme-switch");a.setAttribute("aria-pressed",String(c.classList.contains("dark")));a.addEventListener("click",()=>{const t=c.classList.toggle("dark");a.setAttribute("aria-pressed",String(t));try{localStorage.setItem("theme",t?"dark":"light")}catch{}});const e=document.querySelector(".menu-toggle"),s=document.querySelector("#main-nav");function n(t){e.setAttribute("aria-expanded",String(t)),s.classList.toggle("open",t)}e.addEventListener("click",()=>n(e.getAttribute("aria-expanded")!=="true"));document.addEventListener("keydown",t=>{t.key==="Escape"&&s.classList.contains("open")&&(n(!1),e.focus())});document.addEventListener("click",t=>{t.target instanceof Node&&!e.contains(t.target)&&!s.contains(t.target)&&n(!1)});matchMedia("(min-width: 761px)").addEventListener("change",()=>n(!1));</script> </body></html> <script type="module">const t=document.querySelector("#copy-email"),e=document.querySelector("#email-status");let a;t.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(t.dataset.email),e.textContent="Email copied"}catch{e.textContent=t.dataset.email}clearTimeout(a),a=setTimeout(()=>{e.textContent=""},3e3)});</script> 
